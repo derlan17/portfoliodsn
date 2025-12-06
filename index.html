@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derlan Santos | Estudante de Programação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Paleta de Cores: Azul Escuro Profissional (bg-slate-900) e Azul DSN (accent - blue-600) */
+        :root {
+            --primary-bg: #0f172a; /* slate-900 */
+            --secondary-bg: #1e293b; /* slate-800 */
+            --accent-blue: #2563EB; /* blue-600 */
+            --text-light: #e2e8f0; /* slate-200 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            scroll-behavior: smooth;
+        }
+
+        /* Classes para scroll suave */
+        .nav-link {
+            cursor: pointer;
+        }
+
+        /* Estilo do botão profissional azul */
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8; /* blue-700 escuro */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        /* Classe para enquadrar a foto do busto para cima */
+        .photo-container {
+            width: 100%;
+            height: 300px; /* Altura fixa para bom enquadramento */
+            overflow: hidden;
+            border-radius: 9999px; /* Arredondado completo */
+            position: relative;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            object-position: top center; /* Foca na parte superior da imagem */
+            transform: scale(1.1); /* Um pequeno zoom para ajudar no enquadramento do busto */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar Fixa no topo -->
+    <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-sm shadow-lg border-b border-blue-600/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="#home" class="text-2xl font-bold text-blue-400">DSN</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- Links de Navegação -->
+                    <a data-section="home" class="nav-link text-slate-200 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150"></a>
+                    <a data-section="about" class="nav-link text-slate-200 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150"></a>
+                    <a data-section="education" class="nav-link text-slate-200 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150"></a>
+                    <a data-section="experience" class="nav-link text-slate-200 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150"></a>
+                    <a data-section="contact" class="nav-link text-slate-200 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150"></a>
+                    
+                    <!-- Botão de Idioma -->
+                    <button id="language-toggle" class="bg-slate-700 hover:bg-slate-600 text-sm font-semibold py-1 px-3 rounded-full transition duration-150">EN/PT</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- 1. Página Inicial (Hero) -->
+        <section id="home" class="min-h-[80vh] flex items-center justify-center text-center">
+            <div class="py-20">
+                <p id="tagline-text" class="text-xl sm:text-2xl text-blue-400 font-semibold mb-3"></p>
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-white mb-6">
+                    Derlan Santos
+                </h1>
+                <p id="home-description" class="max-w-3xl mx-auto text-lg sm:text-xl text-slate-300"></p>
+                <div class="mt-8 flex justify-center space-x-4">
+                    <a data-section="about" class="nav-link btn-primary px-6 py-3 rounded-lg text-lg font-medium shadow-xl"></a>
+                    <a data-section="contact" class="nav-link bg-slate-700 hover:bg-slate-600 text-slate-200 px-6 py-3 rounded-lg text-lg font-medium transition duration-150 shadow-xl"></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Sobre Mim -->
+        <section id="about" class="py-20 border-t border-slate-700">
+            <h2 id="about-title" class="text-4xl font-bold text-center mb-16 text-blue-400"></h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+                
+                <!-- Foto e CV -->
+                <div class="lg:col-span-1 flex flex-col items-center">
+                    <div class="photo-container w-64 h-64 mb-6 ring-4 ring-blue-600 ring-offset-4 ring-offset-slate-900 rounded-full shadow-2xl">
+                        <img src="Derlan.png" alt="Foto de Derlan Santos">
+                    </div>
+                    <a href="CV Derlan Nascimento.pdf" download="CV_Derlan_Santos.pdf" id="cv-button" class="btn-primary px-8 py-3 rounded-full text-base font-semibold transition duration-300 flex items-center mt-4">
+                        <i class="fas fa-download mr-2"></i>
+                    </a>
+                </div>
+
+                <!-- Descrição e Pitch -->
+                <div class="lg:col-span-2 space-y-8">
+                    <p id="about-text" class="text-lg text-slate-300 leading-relaxed"></p>
+
+                    <h3 id="pitch-title" class="text-2xl font-semibold text-blue-400"></h3>
+                    <div class="aspect-video w-full max-w-2xl bg-slate-800 rounded-lg overflow-hidden shadow-xl mx-auto">
+                        <!-- Incorporação do Pitch do YouTube -->
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/uB-4mqI5-4U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Nível de Escolaridade (Formação) -->
+        <section id="education" class="py-20 border-t border-slate-700">
+            <h2 id="education-title" class="text-4xl font-bold text-center mb-16 text-blue-400"></h2>
+            
+            <div id="education-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Conteúdo gerado pelo JS -->
+            </div>
+        </section>
+
+        <!-- 4. Experiências Profissionais -->
+        <section id="experience" class="py-20 border-t border-slate-700">
+            <h2 id="experience-title" class="text-4xl font-bold text-center mb-16 text-blue-400"></h2>
+            
+            <div id="experience-list" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Conteúdo gerado pelo JS -->
+            </div>
+        </section>
+        
+        <!-- 5. Porque deve me contratar -->
+        <section id="why-hire" class="py-20 border-t border-slate-700">
+            <h2 id="why-hire-title" class="text-4xl font-bold text-center mb-16 text-blue-400"></h2>
+            <div class="max-w-3xl mx-auto bg-slate-800 p-8 rounded-xl shadow-2xl border-l-4 border-blue-600">
+                <p id="why-hire-text" class="text-lg italic text-slate-300 leading-relaxed text-center"></p>
+                <p id="why-hire-signature" class="mt-6 text-right font-semibold text-blue-400"></p>
+            </div>
+        </section>
+
+        <!-- 6. Contato -->
+        <section id="contact" class="py-20 border-t border-slate-700">
+            <h2 id="contact-title" class="text-4xl font-bold text-center mb-16 text-blue-400"></h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Detalhes de Contato -->
+                <div class="space-y-6">
+                    <p id="contact-intro" class="text-lg text-slate-300"></p>
+
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-envelope text-blue-400 text-2xl"></i>
+                        <span class="text-lg text-slate-200">derlan17@gmail.com</span>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <i class="fab fa-linkedin text-blue-400 text-2xl"></i>
+                        <a href="https://www.linkedin.com/in/derlan-santos-do-nascimento-938a39112/" target="_blank" class="text-lg text-blue-300 hover:text-blue-400 transition">LinkedIn</a>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-phone-alt text-blue-400 text-2xl"></i>
+                        <span class="text-lg text-slate-200">(+351) 935 824 964</span>
+                    </div>
+                </div>
+
+                <!-- Formulário de Contato Simples -->
+                <form id="contact-form" class="space-y-6 bg-slate-800 p-8 rounded-xl shadow-2xl">
+                    <div>
+                        <label for="name" id="label-name" class="block text-sm font-medium text-slate-300"></label>
+                        <input type="text" id="name" name="name" required class="mt-1 block w-full rounded-md bg-slate-700 border-transparent text-slate-100 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-3">
+                    </div>
+                    <div>
+                        <label for="email" id="label-email" class="block text-sm font-medium text-slate-300"></label>
+                        <input type="email" id="email" name="email" required class="mt-1 block w-full rounded-md bg-slate-700 border-transparent text-slate-100 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-3">
+                    </div>
+                    <div>
+                        <label for="message" id="label-message" class="block text-sm font-medium text-slate-300"></label>
+                        <textarea id="message" name="message" rows="4" required class="mt-1 block w-full rounded-md bg-slate-700 border-transparent text-slate-100 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-3"></textarea>
+                    </div>
+                    <button type="submit" id="submit-button" class="btn-primary w-full py-3 rounded-lg text-lg font-semibold"></button>
+                    <p id="form-message" class="text-center mt-4"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 p-6 text-center text-sm text-slate-400 border-t border-blue-600/30">
+        <p>&copy; 2025 Derlan Santos do Nascimento. Portfólio DSN. </p>
+    </footer>
+
+    <script>
+        // Objeto com o conteúdo completo para PT e EN
+        const content = {
+            pt: {
+                nav: ["Início", "Sobre Mim", "Formação", "Experiências", "Contato"],
+                home: {
+                    tagline: "Olá, o meu nome é Derlan Santos do Nascimento",
+                    description: "Estudante de Programação de Sistemas de Informação na ESTGA, Universidade de Aveiro. Pronto para aplicar a minha vasta experiência de gestão e engenharia no mundo da tecnologia e desenvolvimento de software.",
+                    button1: "Saber Mais",
+                    button2: "Fale Comigo"
+                },
+                about: {
+                    title: "Sobre Mim e Transição de Carreira",
+                    text: "Ao longo da minha carreira, desenvolvi uma sólida base em gestão, liderança e resolução de problemas complexos como Administrador de Empresas e Engenheiro Civil. Esta experiência é o meu diferencial: trago a perspetiva de quem entende a operação e a necessidade de soluções robustas para o desenvolvimento de sistemas de informação. Sou proativo, dedicado e estou a fazer uma transição de carreira focada, pronto para alavancar os meus conhecimentos em Python e JavaScript para entregar resultados concretos e de alto valor.",
+                    cvButton: "Descarregar CV",
+                    pitchTitle: "O Meu Pitch Pessoal (Vídeo)",
+                },
+                education: {
+                    title: "Nível de Escolaridade",
+                    items: [
+                        { title: "Técnico Superior Profissional", subtitle: "Programação de Sistema de Informação", institution: "ESTGA - Universidade de Aveiro", year: "Em curso" },
+                        { title: "Pós-Graduação", subtitle: "Gestão, Execução e Controlo de Obras", institution: "Centro Educacional BSSP", year: "2021-2022" },
+                        { title: "Engenheiro Civil", subtitle: "Graduação", institution: "Unifacemp", year: "Concluído em 2021" },
+                        { title: "Administração de Empresas", subtitle: "Graduação", institution: "Unifacemp", year: "Concluído em 2010" }
+                    ]
+                },
+                experience: {
+                    title: "Experiências Profissionais Relevantes",
+                    items: [
+                        { role: "Engenheiro Civil", duration: "4 Anos", details: "Atualmente, responsável por orçamentos e preparação de documentos para concursos públicos. Aplicação de raciocínio lógico e estruturado, essencial para programação." },
+                        { role: "Assessor Parlamentar", duration: "5 Anos", details: "Gestão da agenda e das comunicações do deputado. Desenvolvi fortes competências de organização, planeamento e comunicação interpessoal." },
+                        { role: "Gestor de Rádios e Telecomunicações", duration: "8 Anos", details: "Liderança de equipas e gestão do setor comercial. Experiência robusta em gestão de pessoas e visão de negócios, cruciais para o desenvolvimento de sistemas de informação orientados ao negócio." }
+                    ]
+                },
+                whyHire: {
+                    title: "Porquê me Contratar?",
+                    text: "Contrate-me porque sou um profissional com uma base de gestão e engenharia comprovada, o que me permite abordar problemas de programação com uma visão de ciclo de vida completo e de impacto no negócio. Sou proativo, busco ativamente novos conhecimentos e dedico-me totalmente a novos desafios. Como iniciante na área de programação, trago conhecimento prático em Python e JavaScript e uma sede inigualável de crescimento e contribuição.",
+                    signature: "Derlan Santos do Nascimento"
+                },
+                contact: {
+                    title: "Contato Profissional",
+                    intro: "Estou aberto a novas oportunidades na área de programação e desenvolvimento de sistemas de informação. Entre em contato para discutir como a minha experiência e paixão por código podem agregar valor à sua equipa.",
+                    labelName: "Nome Completo",
+                    labelEmail: "Endereço de Email",
+                    labelMessage: "Mensagem",
+                    submitButton: "Enviar Mensagem",
+                    success: "Mensagem enviada com sucesso! Obrigado.",
+                    error: "Ocorreu um erro. Por favor, utilize o email/LinkedIn para contacto direto."
+                }
+            },
+            en: {
+                nav: ["Home", "About Me", "Education", "Experience", "Contact"],
+                home: {
+                    tagline: "Hello, my name is Derlan Santos do Nascimento",
+                    description: "Information Systems Programming Student at ESTGA, University of Aveiro. Ready to apply my extensive management and engineering background to the world of technology and software development.",
+                    button1: "Find Out More",
+                    button2: "Get in Touch"
+                },
+                about: {
+                    title: "About Me and Career Transition",
+                    text: "Throughout my career, I have developed a solid foundation in management, leadership, and complex problem-solving as a Business Administrator and Civil Engineer. This experience is my key differentiator: I bring the perspective of someone who understands operations and the need for robust solutions to the development of information systems. I am proactive, dedicated, and currently making a focused career transition, ready to leverage my knowledge in Python and JavaScript to deliver concrete and high-value results.",
+                    cvButton: "Download CV",
+                    pitchTitle: "My Personal Pitch (Video)",
+                },
+                education: {
+                    title: "Education Level",
+                    items: [
+                        { title: "Professional Higher Technical Course", subtitle: "Information Systems Programming", institution: "ESTGA - University of Aveiro", year: "In progress" },
+                        { title: "Postgraduate Degree", subtitle: "Construction Management, Execution, and Control", institution: "BSSP Educational Center", year: "2021-2022" },
+                        { title: "Civil Engineer", subtitle: "Degree", institution: "Unifacemp", year: "Completed in 2021" },
+                        { title: "Business Administration", subtitle: "Degree", institution: "Unifacemp", year: "Completed in 2010" }
+                    ]
+                },
+                experience: {
+                    title: "Relevant Professional Experience",
+                    items: [
+                        { role: "Civil Engineer", duration: "4 Years", details: "Currently responsible for budgeting and preparation of tender documents. Application of logical and structured reasoning, essential for programming." },
+                        { role: "Parliamentary Advisor", duration: "5 Years", details: "Management of the Deputy's agenda and communications. Developed strong skills in organization, planning, and interpersonal communication." },
+                        { role: "Radio and Telecommunications Manager", duration: "8 Years", details: "Leading teams and managing the commercial sector. Robust experience in people management and business vision, crucial for developing business-oriented information systems." }
+                    ]
+                },
+                whyHire: {
+                    title: "Why Hire Me?",
+                    text: "Hire me because I am a professional with a proven management and engineering background, which allows me to approach programming problems with a full lifecycle and business impact vision. I am proactive, actively seek new knowledge, and am fully dedicated to new challenges. As a beginner in the programming field, I bring practical knowledge in Python and JavaScript and an unmatched thirst for growth and contribution.",
+                    signature: "Derlan Santos do Nascimento"
+                },
+                contact: {
+                    title: "Professional Contact",
+                    intro: "I am open to new opportunities in the field of programming and information systems development. Get in touch to discuss how my experience and passion for code can add value to your team.",
+                    labelName: "Full Name",
+                    labelEmail: "Email Address",
+                    labelMessage: "Message",
+                    submitButton: "Send Message",
+                    success: "Message sent successfully! Thank you.",
+                    error: "An error occurred. Please use email/LinkedIn for direct contact."
+                }
+            }
+        };
+
+        let currentLang = 'pt';
+
+        // Função para gerar o HTML de Formação
+        function renderEducation(langData) {
+            const container = document.getElementById('education-list');
+            container.innerHTML = langData.items.map(item => `
+                <div class="bg-slate-800 p-6 rounded-xl shadow-xl hover:bg-slate-700 transition duration-300 transform hover:scale-[1.02] border-t-4 border-blue-600">
+                    <p class="text-sm font-light text-slate-400 mb-1">${item.year}</p>
+                    <h3 class="text-xl font-semibold text-blue-400 mb-1">${item.title}</h3>
+                    <p class="text-base text-slate-300 mb-2">${item.subtitle}</p>
+                    <p class="text-sm text-slate-400">${item.institution}</p>
+                </div>
+            `).join('');
+        }
+
+        // Função para gerar o HTML de Experiências
+        function renderExperience(langData) {
+            const container = document.getElementById('experience-list');
+            container.innerHTML = langData.items.map(item => `
+                <div class="bg-slate-800 p-6 rounded-xl shadow-xl border-l-4 border-blue-600">
+                    <h3 class="text-xl font-bold text-slate-200 mb-1">${item.role}</h3>
+                    <p class="text-sm font-semibold text-blue-400 mb-3">${item.duration}</p>
+                    <p class="text-slate-300 leading-relaxed">${item.details}</p>
+                </div>
+            `).join('');
+        }
+
+        // Função principal para atualizar o conteúdo
+        function updateContent(lang) {
+            const langData = content[lang];
+            
+            // 1. Navbar
+            document.querySelectorAll('.nav-link').forEach((el, index) => {
+                el.textContent = langData.nav[index];
+            });
+
+            // 2. Página Inicial (Hero)
+            document.getElementById('tagline-text').textContent = langData.home.tagline;
+            document.getElementById('home-description').textContent = langData.home.description;
+            document.querySelector('#home .nav-link:nth-child(1)').textContent = langData.home.button1;
+            document.querySelector('#home .nav-link:nth-child(2)').textContent = langData.home.button2;
+            
+            // 3. Sobre Mim
+            document.getElementById('about-title').textContent = langData.about.title;
+            document.getElementById('about-text').textContent = langData.about.text;
+            document.getElementById('cv-button').innerHTML = `<i class="fas fa-download mr-2"></i> ${langData.about.cvButton}`;
+            document.getElementById('pitch-title').textContent = langData.about.pitchTitle;
+
+            // 4. Formação
+            document.getElementById('education-title').textContent = langData.education.title;
+            renderEducation(langData.education);
+
+            // 5. Experiências
+            document.getElementById('experience-title').textContent = langData.experience.title;
+            renderExperience(langData.experience);
+
+            // 6. Porquê Contratar
+            document.getElementById('why-hire-title').textContent = langData.whyHire.title;
+            document.getElementById('why-hire-text').textContent = langData.whyHire.text;
+            document.getElementById('why-hire-signature').textContent = langData.whyHire.signature;
+
+            // 7. Contato
+            document.getElementById('contact-title').textContent = langData.contact.title;
+            document.getElementById('contact-intro').textContent = langData.contact.intro;
+            document.getElementById('label-name').textContent = langData.contact.labelName;
+            document.getElementById('label-email').textContent = langData.contact.labelEmail;
+            document.getElementById('label-message').textContent = langData.contact.labelMessage;
+            document.getElementById('submit-button').textContent = langData.contact.submitButton;
+            
+            // Reset form message
+            const formMessage = document.getElementById('form-message');
+            formMessage.textContent = '';
+            formMessage.className = 'text-center mt-4';
+
+            // Atualizar o 'lang' da página (sem mudar o texto do botão de toggle)
+            document.documentElement.lang = lang;
+        }
+
+        // Alternar Idioma
+        document.getElementById('language-toggle').addEventListener('click', () => {
+            currentLang = currentLang === 'pt' ? 'en' : 'pt';
+            updateContent(currentLang);
+        });
+
+        // Event listener para navegação suave e destaque
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-section');
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    // Ajusta o scroll para compensar o navbar fixo
+                    const offsetTop = targetElement.offsetTop - document.querySelector('nav').offsetHeight;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Simulação de envio do formulário
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formMessage = document.getElementById('form-message');
+            formMessage.textContent = '';
+
+            // Simulação de envio bem-sucedido
+            setTimeout(() => {
+                if (currentLang === 'pt') {
+                    formMessage.textContent = content.pt.contact.success;
+                    formMessage.classList.add('text-green-400');
+                } else {
+                    formMessage.textContent = content.en.contact.success;
+                    formMessage.classList.add('text-green-400');
+                }
+                this.reset();
+            }, 1000);
+            
+            // Nota: Em um ambiente real, aqui seria o código para enviar os dados para um servidor.
+        });
+
+        // Inicializar com Português de Portugal
+        window.onload = () => {
+            updateContent(currentLang);
+        };
+    </script>
+</body>
+</html>
